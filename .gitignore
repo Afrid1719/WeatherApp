@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtualenv
+.venv/
+env/
+venv/
+
+# Django
+db.sqlite3
+*.sqlite3
+/media/
+staticfiles/
+# static/
+
+# Environment variables
+.env
+local_settings.py
+
+# IDEs / editors
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln
+*.pyproj
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
