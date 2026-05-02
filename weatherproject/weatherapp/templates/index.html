@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form method="post">
+      {% csrf_token %}
+      <input type="text" name="city" id="city" placeholder="Enter city" />
+      <button type="submit">Search</button>
+    </form>
+    <h2>{{temp}}</h2>
+    <h3>{{city}}</h3>
+    <p>{{description}}</p>
+    <em>{{day}}</em>
+    <!-- <p>
+        <img src="" alt="">
+    </p> -->
+  </body>
+</html>
