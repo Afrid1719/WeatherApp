@@ -5,6 +5,18 @@
   font-family: "Poppins", sans-serif;
 }
 
+html,
+body {
+  min-height: 100%;
+  height: 100%;
+}
+
+body {
+  background-image: url("https://images.pexels.com/photos/3008509/pexels-photo-3008509.jpeg?auto=compress&cs=tinysrgb&w=1600");
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
 .main-content {
   backdrop-filter: blur(6px);
   min-height: min-content;
@@ -14,10 +26,4 @@
 
 .current-day__date {
   font-size: 14px;
-}
-
-body {
-  background-image: url("https://images.pexels.com/photos/3008509/pexels-photo-3008509.jpeg?auto=compress&cs=tinysrgb&w=1600");
-  background-size: cover;
-  background-repeat: no-repeat;
 }
