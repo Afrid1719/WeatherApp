@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css?family=Source+Code+Pro:200" />
     <title>Weather App</title>
   </head>
-  {% if exception_occurred %}
+  {% if error %}
   <body style="background-image: url('https://images.pexels.com/photos/3008509/pexels-photo-3008509.jpeg?auto=compress&cs=tinysrgb&w=1600');">
   {% else %}
   <body style="background-image: url('{{ bg_url }}')">
@@ -29,6 +29,12 @@
       </form>
 
       <div class="p-3 mt-3 mb-2 rounded shadow-sm d-flex flex-column justify-content-center">
+        {% if error %}
+          <div class="d-flex flex-column justify-content-center align-content-center">
+            <div class="display-3 text-center">❗</div>
+            <div class="text-danger text-center">{{error}}</div>
+          </div>
+        {% else %}
         <div class="d-flex flex-column">
           <h3 class="mb-0">{{city}}</h3>
           <span class="mb-2 current-day__date">{{day}}</span>
@@ -48,6 +54,7 @@
           </div>
           <h6 class="text-center">Feels like {{ feels_like }}&#176; C</h6>
         </div>
+        {% endif %}
       </div>
     </div>
   </div>

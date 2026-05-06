@@ -1,4 +1,5 @@
 import datetime
+import random
 import requests
 from django.shortcuts import render
 from django.contrib import messages
@@ -22,7 +23,7 @@ def home(request):
 
     unsplash_params = {
         'page': 1,
-        'per_page': 1,
+        'per_page': 20,
         'orientation': 'landscape',
         'query': city
     }
@@ -38,7 +39,7 @@ def home(request):
     try:
         data = get_city_weather()
 
-        if data['cod'] == 404:
+        if int(data['cod']) != 200:
             raise Exception(data['message'])
         
         unsplash_res = get_city_image()
@@ -54,7 +55,7 @@ def home(request):
             'timezone': data['timezone'], 
             'day': datetime.date.today(),
             'city': city,
-            'bg_url': unsplash_res['results'][0]['urls']['full'],
+            'bg_url': unsplash_res['results'][random.randint(0, 19)]['urls']['full'],
             'error': ''
         }
         
@@ -62,7 +63,7 @@ def home(request):
     except Exception as e:
         print('Error', e)
         context = {
-            'error': str(e)
+            'error': 'Incorrect city name'
         }
 
         return render(request, 'index.html', context)
